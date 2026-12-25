@@ -9,11 +9,13 @@ import posixpath
 import re
 import subprocess
 import shutil
+import urllib.error
 import urllib.request
 
 COMMIT = '42f3b40c702abbc37c3a04c95af008cd283aeaf3'
 REPOSITORY = 'https://github.com/ianchb/sm8550-mainline'
 BASE = f'https://raw.githubusercontent.com/ianchb/sm8550-mainline/{COMMIT}/'
+FALLBACK_BASE = f'https://cdn.jsdelivr.net/gh/ianchb/sm8550-mainline@{COMMIT}/'
 ROOT = Path('.cache/linux-dts')
 BOARD = 'arch/arm64/boot/dts/qcom/sm8550-xiaomi-sheng.dts'
 INCLUDE = re.compile(r'^\s*#\s*include\s*([<"])([^>"\n]+)[>"]', re.M)
@@ -22,7 +24,15 @@ INCLUDE = re.compile(r'^\s*#\s*include\s*([<"])([^>"\n]+)[>"]', re.M)
 def fetch(name):
     destination = ROOT / name
     if not destination.exists() and not destination.is_symlink():
-        data = urllib.request.urlopen(BASE + name, timeout=30).read()
+        data = None
+        for attempt in range(3):
+            url = BASE if attempt == 0 else FALLBACK_BASE
+            try:
+                data = urllib.request.urlopen(url + name, timeout=30).read()
+                break
+            except (urllib.error.HTTPError, urllib.error.URLError):
+                if attempt == 2:
+                    raise
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(data)
     data = (os.readlink(destination).encode() if destination.is_symlink()
