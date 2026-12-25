@@ -223,6 +223,7 @@ jobs:
           rustup toolchain install "$RUST_CHANNEL" --profile minimal --component rust-src
           rustup default "$RUST_CHANNEL"
           echo "/opt/homebrew/opt/python@3.12/libexec/bin" >> "$GITHUB_PATH"
+          echo "$(dirname "$(rustup which rustc)")" >> "$GITHUB_PATH"
 
           ok=1
           for t in clang xcodebuild make git ninja cmake dtc fdtget fdtput aea compression_tool \
