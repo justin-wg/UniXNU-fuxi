@@ -97,17 +97,20 @@ jobs:
         with:
           path: device
           submodules: recursive
+          clean: false
       - uses: actions/checkout@v4
         with:
           repository: UniXNU/UniXNU
           ref: ${{ steps.refs.outputs.unixnu_ref }}
           path: UniXNU
           submodules: recursive
+          clean: false
       - uses: actions/checkout@v4
         with:
           repository: UniXNU/NativeMetal
           ref: ${{ steps.refs.outputs.nativemetal_ref }}
           path: NativeMetal
+          clean: false
       - name: apply device NativeMetal patches
         run: |
           shopt -s nullglob

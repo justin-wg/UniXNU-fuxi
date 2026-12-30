@@ -76,6 +76,7 @@ struct SleepSavedApid {
 constexpr uint32_t kMaxSleepSavedApids = 128u;
 SleepSavedApid gSleepSavedApids[kMaxSleepSavedApids];
 uint32_t gSleepSavedCount = 0u;
+volatile uint32_t *apidReg(int apid, uint32_t reg);
 
 void cleanCacheRange(const void *addr, size_t len) {
     uint64_t ctr = 0;
