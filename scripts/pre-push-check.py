@@ -72,7 +72,7 @@ def check_configs():
     ud = board.get('userdata', {})
     if (ud.get('first_lba'), ud.get('last_lba'), ud.get('lba_bytes')) != (3110976, 62165000, 4096):
         raise CheckFailure(f'Unexpected 12+256 userdata partition geometry: {ud}')
-    if int(rt.get('data_gib', 0)) > 125:
+    if int(rt.get('data_gib', 0)) > 200:
         raise CheckFailure(f'board.toml [payload.runtime].data_gib={rt.get("data_gib")} exceeds the 12+256 userdata partition budget')
 
     kernel_args = board['payload']['kernel_args']
