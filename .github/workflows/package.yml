@@ -30,7 +30,7 @@ on:
         type: boolean
         default: true
       data_size_gib:
-        description: "Optional Data partition size in GiB (empty: board.toml default 119 for 140 GiB unixnu partition)"
+        description: "Optional Data partition size in GiB (empty: board.toml default 119)"
         type: string
         default: ""
       unique_chip_id:

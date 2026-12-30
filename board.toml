@@ -14,10 +14,11 @@ kit = "fuxi"
 page_size = 16384
 
 [userdata]
-# Dedicated 140 GiB dual-boot "unixnu" GPT partition on LUN 0 (4096-byte LBAs),
-# keeping Android's userdata partition completely untouched.
-first_lba = 87630592
-last_lba = 124331002
+# 12+256GB Xiaomi 13 LUN 0 userdata partition (4096-byte LBAs).
+# Adapted from the 512GB dual-boot "unixnu" layout back to the mainline
+# userdata-root layout used by this device.
+first_lba = 3110976
+last_lba = 62165000
 lba_bytes = 4096
 
 [components]

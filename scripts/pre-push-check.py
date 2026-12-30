@@ -70,10 +70,10 @@ def check_configs():
         raise CheckFailure('board.toml [payload.runtime].skip_setup must be true')
 
     ud = board.get('userdata', {})
-    if (ud.get('first_lba'), ud.get('last_lba'), ud.get('lba_bytes')) != (87630592, 124331002, 4096):
-        raise CheckFailure(f'Unexpected dual-boot unixnu partition geometry (must stay clear of Android userdata): {ud}')
+    if (ud.get('first_lba'), ud.get('last_lba'), ud.get('lba_bytes')) != (3110976, 62165000, 4096):
+        raise CheckFailure(f'Unexpected 12+256 userdata partition geometry: {ud}')
     if int(rt.get('data_gib', 0)) > 125:
-        raise CheckFailure(f'board.toml [payload.runtime].data_gib={rt.get("data_gib")} exceeds 140 GiB unixnu dual-boot partition budget')
+        raise CheckFailure(f'board.toml [payload.runtime].data_gib={rt.get("data_gib")} exceeds the 12+256 userdata partition budget')
 
     kernel_args = board['payload']['kernel_args']
     cmdline = ' '.join(kernel_args)
