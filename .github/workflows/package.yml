@@ -30,7 +30,7 @@ on:
         type: boolean
         default: true
       data_size_gib:
-        description: "Optional Data partition size in GiB (empty: board.toml default 119)"
+        description: "Optional Data partition size in GiB (empty: board.toml default 195)"
         type: string
         default: ""
       unique_chip_id:
@@ -353,9 +353,9 @@ jobs:
             ${{ steps.refs.outputs.work_dir }}/tree/.cache/fakeroot
             ${{ steps.refs.outputs.work_dir }}/tree/.cache/xnu-work
             ${{ steps.refs.outputs.work_dir }}/xnu-inputs.json
-          key: fuxi-xnu-v2-16k-${{ hashFiles('device/configs/fuxi_defconfig', 'device/patches/xnu/**', 'device/os-profiles/ios-27.0.1-24A446-v57ap/profile.toml', 'UniXNU/scripts/build-xnu-4k-baseline.sh') }}
+          key: fuxi-xnu-v3-16k-${{ hashFiles('device/configs/fuxi_defconfig', 'device/patches/xnu/**', 'device/os-profiles/ios-27.0.1-24A446-v57ap/profile.toml', 'UniXNU/scripts/build-xnu-4k-baseline.sh') }}
           restore-keys: |
-            fuxi-xnu-v2-16k-
+            fuxi-xnu-v3-16k-
             fuxi-xnu-v1-16k-
 
       - uses: actions/cache/restore@v4
@@ -375,7 +375,7 @@ jobs:
           path: |
             ${{ steps.refs.outputs.work_dir }}/runtime/data.dbr
             ${{ steps.refs.outputs.work_dir }}/runtime/inputs.json
-          key: ${{ steps.seed-key.outputs.key }}-16k-unixnu-119gib
+          key: ${{ steps.seed-key.outputs.key }}-16k-mainline-stable-195gib
 
       - name: unlink out for data seed bootstrap
         if: false && steps.local-cache.outputs.has_data_seed != 'true'
@@ -388,7 +388,7 @@ jobs:
           path: |
             ${{ steps.refs.outputs.work_dir }}/runtime/data.dbr
             ${{ steps.refs.outputs.work_dir }}/runtime/inputs.json
-          key: ${{ steps.seed-key.outputs.key }}-16k-unixnu-119gib
+          key: ${{ steps.seed-key.outputs.key }}-16k-mainline-stable-195gib
 
       - name: persist self-hosted data seed cache
         if: false && steps.local-cache.outputs.has_data_seed != 'true'
@@ -546,7 +546,7 @@ jobs:
             ${{ steps.refs.outputs.work_dir }}/tree/.cache/fakeroot
             ${{ steps.refs.outputs.work_dir }}/tree/.cache/xnu-work
             ${{ steps.refs.outputs.work_dir }}/xnu-inputs.json
-          key: fuxi-xnu-v2-16k-${{ hashFiles('device/configs/fuxi_defconfig', 'device/patches/xnu/**', 'device/os-profiles/ios-27.0.1-24A446-v57ap/profile.toml', 'UniXNU/scripts/build-xnu-4k-baseline.sh') }}
+          key: fuxi-xnu-v3-16k-${{ hashFiles('device/configs/fuxi_defconfig', 'device/patches/xnu/**', 'device/os-profiles/ios-27.0.1-24A446-v57ap/profile.toml', 'UniXNU/scripts/build-xnu-4k-baseline.sh') }}
 
       - uses: actions/cache/save@v4
         if: always() && true && steps.uefi-cache.outputs.cache-hit != 'true' && steps.cache-ready.outputs.uefi == 'true'
@@ -562,7 +562,7 @@ jobs:
           path: |
             ${{ steps.refs.outputs.work_dir }}/runtime/data.dbr
             ${{ steps.refs.outputs.work_dir }}/runtime/inputs.json
-          key: ${{ steps.seed-key.outputs.key }}-16k-unixnu-119gib
+          key: ${{ steps.seed-key.outputs.key }}-16k-mainline-stable-195gib
 
       - name: images
         uses: actions/upload-artifact@v4
